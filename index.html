@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pure Melon - Organic Watermelon</title>
+<!-- Load Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Use Inter font family -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+body {
+font-family: 'Inter', sans-serif;
+background-color: #f9fafb; /* Light background */
+}
+/* Custom scrollbar for aesthetics */
+body::-webkit-scrollbar {
+width: 8px;
+}
+body::-webkit-scrollbar-thumb {
+background-color: #DC2626; /* Red 600 */
+border-radius: 4px;
+}
+/* Styling for cart modal */
+#cart-modal.active {
+transform: translateX(0);
+}
+</style>
+</head>
+<body class="text-gray-800">
+
+<!-- Header Navigation -->
+<header class="bg-white shadow-lg sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+<h1 class="3xl font-extrabold text-[#16A34A] tracking-tight">
+ Pure<span class="text-[#DC2626]">Melon</span>
+</h1>
+<!-- Added data-scroll-to attribute to unify scroll handling -->
+<div class="flex items-center space-x-4">
+<button id="navOrderButton" data-scroll-to="pricing-cta" class="bg-[#DC2626] hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+ Order Now
+</button>
+<div id="cart-button" class="relative cursor-pointer">
+<svg class="w-8 h-8 text-gray-700 hover:text-green-700 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+<span id="cart-count" class="absolute -top-2 -right-2 bg-green-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Shopping Cart Modal -->
+<div id="cart-modal" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-50">
+<div class="flex flex-col h-full">
+<!-- Cart Header -->
+<div class="flex justify-between items-center p-6 border-b border-gray-200">
+<h4 class="text-2xl font-bold text-gray-800">Your Cart</h4>
+<button id="close-cart" class="text-gray-500 hover:text-gray-800 transition-colors duration-300">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+</button>
+</div>
+<!-- Cart Items -->
+<div id="cart-items" class="flex-grow p-6 overflow-y-auto">
+<!-- Cart items will be dynamically inserted here -->
+<p class="text-gray-500">Your cart is currently empty.</p>
+</div>
+<!-- Cart Footer -->
+<div class="p-6 border-t border-gray-200 bg-gray-50">
+<div class="flex justify-between items-center mb-4">
+<span class="text-xl font-semibold text-gray-800">Total:</span>
+<span id="cart-total" class="text-2xl font-bold text-green-700">0 ฿</span>
+</div>
+<button id="checkout-button" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3 rounded-lg shadow-lg transition duration-300 transform hover:scale-105 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled>
+ Checkout
+</button>
+</div>
+</div>
+</div>
+
+<!-- Main Content -->
+<main>
+<!-- Hero Section -->
+<section class="bg-gray-50 py-16 sm:py-24 md:py-32 relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between">
+<!-- Text Content -->
+<div class="lg:w-1/2 lg:pr-12 text-center lg:text-left mb-10 lg:mb-0">
+<h2 class="text-6xl sm:text-7xl font-black text-gray-900 leading-tight mb-4">
+ Taste the <span class="text-[#16A34A] block md:inline">Pure</span> Difference.
+</h2>
+<p class="text-xl text-gray-600 mb-8">
+ Our watermelons are 100% organic, grown with care, and packed with flavor and vital nutrients. Guaranteed fresh from the vine to your table.
+</p>
+<!-- Added data-scroll-to attribute to unify scroll handling -->
+<button id="heroOrderButton" data-scroll-to="pricing-cta" class="bg-[#DC2626] hover:bg-red-700 text-white font-bold text-lg py-4 px-10 rounded-xl shadow-2xl transition duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-red-300">
+ Get Your Melon Today!
+</button>
+</div>
+
+<!-- Watermelon Image/Graphic (Placeholder) -->
+<div class="lg:w-1/2 flex justify-center">
+<img src="https://placehold.co/400x400/DC2626/ffffff?text=Organic+Watermelon"
+onerror="this.onerror=null;this.src='https://placehold.co/400x400/DC2626/ffffff?text=Fresh+Melon';"
+alt="Large, fresh organic watermelon"
+class="w-full max-w-sm rounded-[3rem] shadow-2xl ring-4 ring-[#16A34A] ring-offset-4 transform rotate-3 hover:rotate-0 transition duration-500 ease-in-out">
+</div>
+</div>
+<!-- Background swirl/pattern for visual appeal -->
+<div class="absolute inset-0 bg-repeat opacity-5" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'none\' stroke=\'%2316A34A\' stroke-width=\'2\' opacity=\'0.1\'/></svg>');"></div>
+</section>
+
+<!-- Why Organic is Good For You Section -->
+<section id="organic-benefits" class="py-20 sm:py-24 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h3 class="text-5xl font-extrabold text-center text-gray-900 mb-12">
+ Why Choose Organic Watermelon?
+</h3>
+<div class="grid md:grid-cols-3 gap-10">
+<!-- Benefit Card 1: No Harmful Pesticides -->
+<div class="bg-green-50 p-6 md:p-8 rounded-2xl shadow-xl border-t-4 border-[#16A34A] transform hover:scale-[1.02] transition duration-300">
+<svg class="w-12 h-12 text-[#16A34A] mb-4 mx-auto md:mx-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944c-1.474 0-2.909.284-4.242.828-1.333.544-2.585 1.288-3.738 2.195C2.934 6.947 2 8.79 2 10.975v6.052C2 18.21 2.934 20.053 4.02 20.913c1.153.907 2.405 1.651 3.738 2.195C8.909 23.284 10.344 23.568 12 23.568c1.656 0 3.091-.284 4.424-.828 1.333-.544 2.585-1.288 3.738-2.195C21.066 20.053 22 18.21 22 16.975v-6.052c0-2.185-.934-4.028-2.02-4.888-1.153-.907-2.405-1.651-3.738-2.195z"></path></svg>
+<h4 class="text-2xl font-bold text-gray-900 mb-3 text-center md:text-left">Pesticide-Free Purity</h4>
+<p class="text-gray-700">Non-organic produce often contains residues from synthetic pesticides and herbicides. Organic farming ensures your watermelon is free from these harmful chemicals, offering a cleaner, safer snack for your family.</p>
+</div>
+
+<!-- Benefit Card 2: Enhanced Flavor and Nutrients -->
+<div class="bg-red-50 p-6 md:p-8 rounded-2xl shadow-xl border-t-4 border-[#DC2626] transform hover:scale-[1.02] transition duration-300">
+<svg class="w-12 h-12 text-[#DC2626] mb-4 mx-auto md:mx-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+<h4 class="text-2xl font-bold text-gray-900 mb-3 text-center md:text-left">Richer Taste & Health</h4>
+<p class="text-gray-700">Many studies suggest organic fruits can have higher levels of beneficial antioxidants, vitamins, and minerals. Plus, healthy soil leads to deeper, more authentic watermelon flavor you can truly enjoy.</p>
+</div>
+
+<!-- Benefit Card 3: Environmental Sustainability -->
+<div class="bg-gray-50 p-6 md:p-8 rounded-2xl shadow-xl border-t-4 border-gray-400 transform hover:scale-[1.02] transition duration-300">
+<svg class="w-12 h-12 text-gray-500 mb-4 mx-auto md:mx-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+<h4 class="text-2xl font-bold text-gray-900 mb-3 text-center md:text-left">Good for the Planet</h4>
+<p class="text-gray-700">Organic farming practices prioritize soil health, conserves water, and supports biodiversity. By choosing organic, you're investing in sustainable agriculture and a healthier future for the environment.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Pricing/Call to Action Section -->
+<section id="pricing-cta" class="py-20 sm:py-24 bg-[#16A34A]">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h3 class="text-4xl sm:text-5xl font-extrabold text-white mb-10">
+ Ready to Enjoy the Best Watermelon?
+</h3>
+<!-- Updated grid for 3 columns on desktop and wider max-width -->
+<div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+<!-- Small Melon Card (Updated Price) -->
+<div class="bg-white p-6 rounded-2xl shadow-2xl border-b-8 border-red-500 transform transition duration-500 hover:shadow-3xl">
+<p class="text-xl font-semibold text-gray-500 mb-2">The Seedling</p>
+<p class="text-5xl font-black text-[#DC2626] mb-4">100 ฿</p>
+<p class="text-gray-600 mb-6">Small Organic Melon (Approx. 5-7 lbs)</p>
+<button class="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-3 rounded-xl transition duration-300 order-btn" data-product="Small Melon" data-price="100">
+ Order Small
+</button>
+</div>
+
+<!-- Large Melon Card (Recommended, Updated Price) -->
+<div class="bg-white p-6 rounded-2xl shadow-2xl border-b-8 border-red-500 transform transition duration-500 hover:shadow-3xl relative">
+<div class="absolute -top-3 -right-3 bg-[#DC2626] text-white text-xs font-bold px-3 py-1 rounded-full shadow-md rotate-3">BEST VALUE</div>
+<p class="text-xl font-semibold text-gray-500 mb-2">The Garden King</p>
+<p class="text-5xl font-black text-[#DC2626] mb-4">150 ฿</p>
+<p class="text-gray-600 mb-6">Large Organic Melon (Approx. 10-12 lbs)</p>
+<button class="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-3 rounded-xl transition duration-300 order-btn" data-product="Large Melon" data-price="150">
+ Order Large
+</button>
+</div>
+
+<!-- NEW: Grow Your Own Watermelon Kit -->
+<div class="bg-white p-6 rounded-2xl shadow-2xl border-b-8 border-green-700 transform transition duration-500 hover:shadow-3xl">
+<p class="text-xl font-semibold text-gray-500 mb-2">Grow Your Own Kit</p>
+<p class="text-5xl font-black text-[#16A34A] mb-4">250 ฿</p>
+<p class="text-gray-600 mb-6">Everything you need: Organic seeds, nutrient soil, and guide to grow your own PureMelon.</p>
+<button class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-3 rounded-xl transition duration-300 order-btn" data-product="Watermelon Growing Kit" data-price="250">
+ Order Kit
+</button>
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<p class="text-xl font-bold mb-2">PureMelon Organic Growers</p>
+<p class="text-gray-400 mb-4">Cultivating health and flavor, one melon at a time.</p>
+<p class="text-sm text-gray-500">&copy; 2025 PureMelon. All rights reserved.</p>
+</div>
+</footer>
+
+<!-- Simple Message Box for non-alert feedback -->
+<div id="messageBox" class="fixed bottom-5 right-5 bg-gray-900 text-white p-4 rounded-xl shadow-2xl transition-opacity duration-300 opacity-0 pointer-events-none">
+<!-- Message content will go here -->
+</div>
+
+<script>
+// --- Firebase Setup & Global Variables (Required for the environment, even if not fully used for this simple app) ---
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+// Mock functions for Firebase initialization (since this app is purely front-end for now, we'll keep it minimal)
+let db, auth;
+function initializeFirebase() {
+// In a real Canvas app, this section would handle Firebase initialization.
+// For a static site, we mock the initialization to avoid errors.
+ console.log("Firebase context variables loaded.");
+}
+ initializeFirebase();
+// ------------------------------------------------------------------------------------------------------------------
+
+const messageBox = document.getElementById('messageBox');
+
+/**
+ * Shows a temporary, non-blocking message box to the user.
+ * @param {string} message - The message to display.
+ */
+function showMessage(message) {
+ messageBox.innerHTML = `<p>${message}</p>`;
+ messageBox.classList.remove('opacity-0', 'pointer-events-none');
+ messageBox.classList.add('opacity-100');
+
+ setTimeout(() => {
+ messageBox.classList.remove('opacity-100');
+ messageBox.classList.add('opacity-0', 'pointer-events-none');
+}, 3000); // Hide after 3 seconds
+}
+
+// --- NEW SCROLLING LOGIC ---
+function handleScrollToCta(e) {
+const targetId = e.currentTarget.getAttribute('data-scroll-to');
+if (targetId) {
+const targetElement = document.getElementById(targetId);
+if (targetElement) {
+ targetElement.scrollIntoView({ behavior: 'smooth' });
+}
+}
+}
+
+// Event Listeners for all order buttons (order products/kits)
+document.querySelectorAll('.order-btn').forEach(button => {
+button.addEventListener('click', (e) => {
+const productName = e.target.getAttribute('data-product');
+const productPrice = parseInt(e.target.getAttribute('data-price'));
+addToCart(productName, productPrice);
+showMessage(`${productName} added to cart!`);
+});
+});
+
+// Event Listener for Header and Hero buttons to SCROLL
+ document.getElementById('navOrderButton').addEventListener('click', handleScrollToCta);
+ document.getElementById('heroOrderButton').addEventListener('click', handleScrollToCta);
+// --- END NEW SCROLLING LOGIC ---
+// --- Cart Interactivity ---
+const cartButton = document.getElementById('cart-button');
+const cartModal = document.getElementById('cart-modal');
+const closeCartButton = document.getElementById('close-cart');
+
+cartButton.addEventListener('click', () => {
+cartModal.classList.add('active');
+});
+
+closeCartButton.addEventListener('click', () => {
+cartModal.classList.remove('active');
+});
+
+// --- Cart State Management ---
+let cart = [];
+
+// --- Core Cart Functions ---
+function addToCart(productName, price) {
+const existingItem = cart.find(item => item.name === productName);
+if (existingItem) {
+existingItem.quantity++;
+} else {
+cart.push({ name: productName, price: price, quantity: 1 });
+}
+renderCart();
+}
+
+function removeFromCart(productName) {
+cart = cart.filter(item => item.name !== productName);
+renderCart();
+}
+
+function updateCartCount() {
+const cartCount = document.getElementById('cart-count');
+const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+if (totalItems > 0) {
+cartCount.textContent = totalItems;
+cartCount.classList.remove('hidden');
+} else {
+cartCount.classList.add('hidden');
+}
+}
+
+function renderCart() {
+const cartItemsContainer = document.getElementById('cart-items');
+const cartTotalElement = document.getElementById('cart-total');
+const checkoutButton = document.getElementById('checkout-button');
+cartItemsContainer.innerHTML = ''; // Clear existing items
+
+if (cart.length === 0) {
+cartItemsContainer.innerHTML = '<p class="text-gray-500">Your cart is currently empty.</p>';
+checkoutButton.disabled = true;
+} else {
+cart.forEach(item => {
+const itemElement = document.createElement('div');
+itemElement.className = 'flex justify-between items-center py-3 border-b';
+itemElement.innerHTML = `
+<div>
+<p class="font-semibold">${item.name}</p>
+<p class="text-sm text-gray-500">${item.price} ฿ x ${item.quantity}</p>
+</div>
+<button class="text-red-500 hover:text-red-700 font-bold remove-from-cart" data-product="${item.name}">Remove</button>
+`;
+cartItemsContainer.appendChild(itemElement);
+});
+checkoutButton.disabled = false;
+}
+
+const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+cartTotalElement.textContent = `${total} ฿`;
+updateCartCount();
+}
+
+// Add event listener for removing items from the cart
+document.getElementById('cart-items').addEventListener('click', (e) => {
+if (e.target.classList.contains('remove-from-cart')) {
+const productName = e.target.getAttribute('data-product');
+removeFromCart(productName);
+}
+});
+
+// --- Checkout Button ---
+document.getElementById('checkout-button').addEventListener('click', () => {
+alert('Checkout is not implemented yet, but your order is saved!');
+});
+</script></body>
+</html>
